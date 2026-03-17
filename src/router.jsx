@@ -4,6 +4,8 @@ import Home from "./view/front/Home";
 import Products from "./view/front/Products";
 import SingleProduct from "./view/front/SingleProduct";
 import Cart from "./view/front/Cart";
+import Checkout from "./view/front/Checkout";
+import Login from "./view/front/Login";
 import NotFound from "./view/front/NotFound";
 
 export const router = createHashRouter([
@@ -26,6 +28,14 @@ export const router = createHashRouter([
       {
         path: "cart",
         element: <Cart />,
+      },
+      {
+        path: "checkout",
+        element: <Checkout />,
+      },
+      {
+        path: "login",
+        element: <Login />,
       },
       {
         path: "*",
