@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
-import { useOutletContext } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 
 const url = "https://ec-course-api.hexschool.io/v2";
 const apiPATH = "yuchen";
 
 function Login() {
+  const navigate = useNavigate();
   const { setIsAuth, getData } = useOutletContext();
   const {
     register,
@@ -15,15 +16,15 @@ function Login() {
   } = useForm({
     mode: "onChange",
     defaultValues: {
-      username: "yu-class@gmail.com",
+      username: "",
       password: "",
     },
   });
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((pre) => ({ ...pre, [name]: value }));
-  };
+  // const handleInputChange = (e) => {
+  //   const { name, value } = e.target;
+  //   setFormData((pre) => ({ ...pre, [name]: value }));
+  // };
 
   const onSubmit = async (formData) => {
     // e.preventDefault();
@@ -31,11 +32,14 @@ function Login() {
     try {
       const res = await axios.post(`${url}/admin/signin`, formData);
       const { token, expired } = res.data;
+      console.log("送出的資料：", formData);
+      console.log("打的 API：", `${url}/admin/signin`);
 
       document.cookie = `hexToken=${token}; expires=${new Date(expired)};`;
       axios.defaults.headers.common["Authorization"] = token;
       setIsAuth(true);
       getData();
+      navigate("/admin/product");
     } catch (err) {
       console.log("完整錯誤:", err.response);
       alert("登入失敗: " + (err.response?.data?.message || "請檢查帳號密碼"));

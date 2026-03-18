@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { createAsyncMessage } from "../slice/messageSlice";
+import { useDispatch } from "react-redux";
 
 const url = "https://ec-course-api.hexschool.io/v2";
 const apiPATH = "yuchen";
 
 function ProductModal({ modalType, templateProduct, getData, closeModal }) {
   const [tempData, setTempData] = useState(templateProduct);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     setTempData(templateProduct);
@@ -70,6 +73,7 @@ function ProductModal({ modalType, templateProduct, getData, closeModal }) {
     try {
       const res = await axios[method](apiUrl, productData);
       console.log(res.data);
+      dispatch(createAsyncMessage(res.data));
       getData();
       closeModal();
     } catch (error) {

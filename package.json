@@ -1,5 +1,6 @@
 {
-  "name": "hexschool_task5",
+  "name": "hexschool_task7",
+  "homepage": "https://jessisca20.github.io/react_task7",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,15 +8,18 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.11.2",
     "axios": "^1.13.2",
     "bootstrap": "^5.3.8",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.71.2",
     "react-loader-spinner": "^8.0.2",
+    "react-redux": "^9.2.0",
     "react-router": "^7.13.1",
     "react-router-dom": "^7.13.1"
   },

@@ -1,10 +1,13 @@
 import { useState } from "react";
 import axios from "axios";
+import { useNavigate, useOutletContext } from "react-router-dom";
 
 const url = "https://ec-course-api.hexschool.io/v2";
 const apiPATH = "yuchen";
 
-function Login({ getData, setIsAuth }) {
+function Login() {
+  const navigate = useNavigate();
+  const { getData, setIsAuth } = useOutletContext();
   const [formData, setFormData] = useState({
     username: "",
     password: "",
@@ -25,11 +28,15 @@ function Login({ getData, setIsAuth }) {
       document.cookie = `hexToken=${token}; expires=${new Date(expired)};`;
       axios.defaults.headers.common["Authorization"] = token;
 
+      navigate("/admin/product");
+
       getData();
       setIsAuth(true);
     } catch (err) {
       console.log("完整錯誤:", err.response);
       alert("登入失敗: " + (err.response?.data?.message || "請檢查帳號密碼"));
+      console.log("err.message:", err.message);
+      console.log("err.code:", err.code);
       setIsAuth(false);
     }
   };
